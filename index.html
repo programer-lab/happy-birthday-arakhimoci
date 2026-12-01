@@ -9,7 +9,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:#dbe9f3;height:100vh;overflow:hidden}
 
-/* LOADING - PAKE CSS JADI PASTI HILANG SETELAH 3 DETIK */
+/* LOADING */
 #loading{position:fixed;inset:0;background:#dbe9f3;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;animation:hilang 0.5s ease 3s forwards}
 @keyframes hilang{to{opacity:0;visibility:hidden}}
 #loading h2{letter-spacing:10px;font-weight:300;font-size:18px;margin-bottom:30px}
@@ -23,17 +23,17 @@ body{background:#dbe9f3;height:100vh;overflow:hidden}
 .candle.tall{height:150px}
 .ground{width:260px;height:5px;background:#6b2d2d;border-radius:10px}
 
-/* API BERGANTIAN - INI KUNCINYA */
+/* API BERGANTIAN - CUMA OPACITY BIAR PASTI GERAK */
 .flame{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:14px;height:22px;background:#ffb703;border-radius:50%;box-shadow:0 0 15px 5px #ffcf3f}
 .flame1{animation:nyala1 1.2s infinite}
 .flame2{animation:nyala2 1.2s infinite}
 @keyframes nyala1{
-  0%,49%{opacity:1;transform:translateX(-50%) scale(1)}
-  50%,100%{opacity:0;transform:translateX(-50%) scale(0.5)}
+  0%,49%{opacity:1}
+  50%,100%{opacity:0}
 }
 @keyframes nyala2{
-  0%,49%{opacity:0;transform:translateX(-50%) scale(0.5)}
-  50%,100%{opacity:1;transform:translateX(-50%) scale(1.15)}
+  0%,49%{opacity:0}
+  50%,100%{opacity:1}
 }
 
 /* MAIN */
@@ -79,8 +79,8 @@ h1{font-family:'Playfair Display',serif;font-style:italic;font-size:48px;color:#
   <h1>It's Your Day!</h1>
   <p class="sub">A SPECIAL GIFT FOR MAELO ♡</p>
   <div class="player">
-    <img src="https://i.scdn.co/image/ab67616d0000b273d4b8b1e1b0b1b1b1b1b1b1b1" alt="cover">
-    <div class="info"><b>Blue</b><p>Yung Kai</p><div class="bar"><div id="progress"></div></div></div>
+    <img src="foto1.jpg" alt="cover">
+    <div class="info"><b>Prayer For Her</b><p>Joelmusicbox</p><div class="bar"><div id="progress"></div></div></div>
     <button class="play-btn" onclick="toggleMusic()">▶</button>
     <audio id="song" src="prayfor.mp3"></audio>
   </div>
@@ -105,6 +105,14 @@ function closeModal(e){if(!e || e.target.id==='modal' || e.target.className==='c
 let playing=false; const audio=document.getElementById('song');
 function toggleMusic(){if(!playing){audio.play();document.querySelector('.play-btn').innerText='⏸';playing=true}else{audio.pause();document.querySelector('.play-btn').innerText='▶';playing=false}}
 if(audio){audio.ontimeupdate=()=>{document.getElementById('progress').style.width=(audio.currentTime/audio.duration*100)+'%'} }
+
+// PAKSA HILANGIN LOADING BIAR GA MEMUAT MULU
+setTimeout(()=>{
+  const l=document.getElementById('loading');
+  const m=document.getElementById('main');
+  if(l) l.style.display='none';
+  if(m){m.style.opacity='1';m.style.visibility='visible';}
+}, 3200);
 </script>
 </body>
 </html>
